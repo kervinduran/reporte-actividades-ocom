@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anexo IX — Reporte técnico de distribución del tiempo laboral</title>
+<style>
+  /* Paleta institucional INSM "HD-HN": azul institucional, dorado del sol naciente, rojo MINSA con mesura */
+  :root{
+    --azul:#15315c; --azul2:#1f4476; --azul3:#2c5a96; --azul-cl:#4a7cb8;
+    --oro:#d4a02a; --oro-cl:#e6c25e; --oro-bg:#faf3e0;
+    --rojo:#9e2a2b; --rojo-cl:#c0504d;
+    --verde:#2f6b4f;
+    --ink:#1c2733; --gris:#5e6b7a; --gris-cl:#8a96a4;
+    --linea:#e2e7ee; --bg:#f4f6f9; --card:#ffffff; --tinta-suave:#f8fafc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Georgia","Times New Roman",serif;background:var(--bg);color:var(--ink);
+    line-height:1.55;-webkit-font-smoothing:antialiased}
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 64px}
+
+  /* Portada */
+  header.cover{background:var(--azul);color:#fff;padding:0;margin-bottom:30px;
+    border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 6px 26px rgba(21,49,92,.20)}
+  .cover .topbar{height:5px;background:linear-gradient(90deg,var(--oro) 0%,var(--oro-cl) 50%,var(--oro) 100%)}
+  .cover .inner{padding:34px 42px 30px;position:relative}
+  .cover .seal{position:absolute;right:38px;top:30px;width:78px;height:78px;border-radius:50%;
+    background:radial-gradient(circle at 50% 60%,var(--oro-cl),var(--oro));display:flex;
+    align-items:center;justify-content:center;opacity:.92}
+  .cover .seal::before{content:"";position:absolute;width:78px;height:78px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.35)}
+  .cover .seal span{font-family:Georgia,serif;font-size:11px;color:var(--azul);font-weight:700;letter-spacing:1px;text-align:center;line-height:1.1}
+  .cover .anexo{font-family:-apple-system,Arial,sans-serif;font-size:11.5px;letter-spacing:3.5px;
+    color:var(--oro-cl);font-weight:700;text-transform:uppercase}
+  .cover h1{font-size:26px;font-weight:700;margin:9px 0 6px;line-height:1.25;max-width:760px}
+  .cover .sub{font-size:14.5px;color:#c4d4e6;font-style:italic;margin-bottom:22px}
+  .cover .rule{height:1px;background:rgba(255,255,255,.18);margin-bottom:18px}
+  .cover .meta{font-family:-apple-system,Arial,sans-serif;font-size:12.5px;color:#dbe6f2;
+    display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;max-width:780px}
+  .cover .meta b{color:var(--oro-cl);font-weight:600}
+
+  .scope{background:var(--oro-bg);border:1px solid #ecdcb4;border-left:4px solid var(--oro);
+    border-radius:0 8px 8px 0;padding:15px 20px;font-size:13.5px;color:#5c4a1e;margin-bottom:16px}
+  .scope b{color:#7a601f}
+  .purpose{background:#eef3f9;border-left:4px solid var(--azul3);border-radius:0 8px 8px 0;
+    padding:15px 20px;font-size:13.5px;color:#33455e;margin-bottom:28px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:32px}
+  .kpi{background:var(--card);border:1px solid var(--linea);border-radius:10px;padding:20px 18px;
+    position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .kpi:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(21,49,92,.10)}
+  .kpi .accent{position:absolute;top:0;left:0;width:4px;height:100%}
+  .kpi .v{font-size:32px;font-weight:700;line-height:1}
+  .kpi .l{font-family:-apple-system,Arial,sans-serif;font-size:12px;color:var(--gris);margin-top:8px}
+  .kpi .s{font-family:-apple-system,Arial,sans-serif;font-size:11px;color:var(--gris-cl);margin-top:3px;font-style:italic}
+
+  section{background:var(--card);border:1px solid var(--linea);border-radius:10px;
+    padding:26px 30px;margin-bottom:24px;opacity:0;transform:translateY(16px);
+    transition:opacity .65s ease,transform .65s ease}
+  section.in{opacity:1;transform:none}
+  section h2{font-size:18px;color:var(--azul);font-weight:700;margin-bottom:5px;
+    display:flex;align-items:baseline;gap:11px}
+  section h2 .num{font-family:-apple-system,Arial,sans-serif;font-size:13px;color:#fff;
+    background:var(--azul);width:26px;height:26px;border-radius:6px;display:inline-flex;
+    align-items:center;justify-content:center;flex:none;font-weight:700;align-self:center}
+  section .desc{font-size:13px;color:var(--gris);margin-bottom:20px;font-style:italic}
+
+  @media(max-width:840px){.kpis{grid-template-columns:1fr 1fr}.cover .meta{grid-template-columns:1fr}.cover .seal{display:none}}
+
+  .legend{font-family:-apple-system,Arial,sans-serif;display:flex;gap:20px;flex-wrap:wrap;
+    font-size:12px;color:#475569;margin-top:16px}
+  .legend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+
+  table{width:100%;border-collapse:collapse;font-family:-apple-system,Arial,sans-serif;font-size:12.5px}
+  thead th{background:var(--azul);color:#fff;font-weight:600;text-align:left;padding:10px 11px;
+    position:sticky;top:0;cursor:pointer;user-select:none;white-space:nowrap}
+  thead th:hover{background:var(--azul2)}
+  thead th .ar{font-size:8px;opacity:.55;margin-left:4px}
+  tbody td{padding:9px 11px;border-bottom:1px solid var(--linea);vertical-align:top}
+  tbody tr{transition:background .12s}
+  tbody tr:hover{background:#f3f7fc}
+  .tablewrap{max-height:580px;overflow:auto;border:1px solid var(--linea);border-radius:9px}
+  .chip{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
+  .c-in{background:#e7f0ea;color:var(--verde)}
+  .c-out{background:#fbeed8;color:#9a6a14}
+  .c-rev{background:#eaeef4;color:var(--gris)}
+  .c-risk{background:#f6e3e3;color:var(--rojo)}
+  .c-none{color:#b3bcc7}
+
+  .controls{font-family:-apple-system,Arial,sans-serif;display:flex;gap:8px;flex-wrap:wrap;
+    margin-bottom:15px;align-items:center}
+  .controls button{font-size:12px;border:1px solid var(--linea);background:#fff;color:#475569;
+    padding:6px 14px;border-radius:20px;cursor:pointer;transition:.15s}
+  .controls button:hover{border-color:var(--azul3);color:var(--azul3)}
+  .controls button.active{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .controls .count{margin-left:auto;font-size:12px;color:var(--gris-cl)}
+  .search{font-family:inherit;font-size:12.5px;padding:7px 13px;border:1px solid var(--linea);
+    border-radius:20px;width:210px;outline:none;transition:.15s}
+  .search:focus{border-color:var(--azul3);box-shadow:0 0 0 3px rgba(44,90,150,.12)}
+
+  .barlist{display:flex;flex-direction:column;gap:10px}
+  .barrow{font-family:-apple-system,Arial,sans-serif;display:grid;grid-template-columns:190px 1fr;
+    gap:13px;align-items:center;font-size:12px}
+  .barrow .lab{color:#475569;text-align:right;line-height:1.25}
+  .track{background:#eef1f6;border-radius:5px;height:26px;overflow:hidden;position:relative}
+  .fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;
+    padding-right:9px;color:#fff;font-size:11px;font-weight:600;width:0;
+    transition:width 1.05s cubic-bezier(.22,.78,.27,1)}
+
+  .splitviz{display:flex;flex-direction:column;align-items:center;gap:24px}
+  .splitviz #donutlegend{width:100%;max-width:460px}
+
+  .findbox{font-family:-apple-system,Arial,sans-serif;background:var(--tinta-suave);
+    border:1px solid var(--linea);border-radius:9px;padding:6px 4px 6px 0}
+  .findbox ol{margin:0;padding:14px 20px 14px 40px;font-size:13.5px;color:#33455e}
+  .findbox li{margin-bottom:11px;padding-left:4px;line-height:1.55}
+  .findbox li::marker{color:var(--oro);font-weight:700}
+  .findbox b{color:var(--azul)}
+
+  #tip{font-family:-apple-system,Arial,sans-serif;position:fixed;pointer-events:none;
+    background:var(--azul);color:#fff;font-size:11.5px;padding:8px 11px;border-radius:7px;
+    opacity:0;transition:opacity .12s;z-index:50;max-width:240px;line-height:1.45;
+    box-shadow:0 8px 22px rgba(21,49,92,.35)}
+  #tip b{color:var(--oro-cl)}
+
+  footer{font-size:11.5px;color:var(--gris-cl);text-align:center;margin-top:34px;font-style:italic;line-height:1.6}
+  .src{font-family:-apple-system,Arial,sans-serif;font-size:11.5px;color:var(--gris-cl);margin-top:14px;font-style:italic}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<header class="cover">
+  <div class="topbar"></div>
+  <div class="inner">
+    <div class="seal"><span>INSM<br>HD·HN</span></div>
+    <div class="anexo">Anexo IX</div>
+    <h1>Reporte técnico de distribución del tiempo laboral y trazabilidad de actividades</h1>
+    <div class="sub">Período abril – junio 2026</div>
+    <div class="rule"></div>
+    <div class="meta">
+      <div><b>Servidor:</b> Kervin Luis Durán Macías</div>
+      <div><b>Cargo:</b> Asistente Ejecutivo (TA02) — D. Leg. N.° 276</div>
+      <div><b>Unidad:</b> Oficina de Comunicaciones (OCOM)</div>
+      <div><b>Institución:</b> INSM "Honorio Delgado – Hideyo Noguchi"</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="scope">
+    <b>Alcance del registro.</b> Las actividades contenidas en este reporte corresponden a las tareas <b>registradas</b> por el servidor durante el período y no comprenden la totalidad de las labores efectivamente realizadas. Diversas gestiones de carácter no documental —coordinaciones verbales, seguimientos, atenciones y apoyos puntuales— no fueron consignadas y, por tanto, no se reflejan en las cifras. Las proporciones presentadas deben leerse como una aproximación basada en el registro disponible.
+  </div>
+  <div class="purpose">
+    <b>Propósito.</b> Presentar de manera objetiva la trazabilidad de las actividades registradas, cruzadas con las funciones del cargo establecidas en el Memorando N.° 02-2026-OCOM/INSM-"HD-HN" (27/04/2026). La clasificación distingue entre actividades del perfil secretarial-administrativo, actividades de naturaleza operativa o física, y aquellas cuya competencia amerita aclaración; e identifica las que implican contacto con polvo, ácaros o materiales textiles, conforme a la condición de salud del servidor acreditada documentalmente. El documento tiene carácter informativo y de gestión; no constituye una imputación de responsabilidad.
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2><span class="num">1</span>Correspondencia con el perfil del cargo</h2>
+    <p class="desc">Distribución del tiempo registrado según corresponda al perfil secretarial-administrativo del cargo TA02 (literales a–l del Memorando N.° 02-2026-OCOM), sea de naturaleza operativa, o requiera aclaración de competencia.</p>
+    <div class="splitviz">
+      <canvas id="donut" width="230" height="230"></canvas>
+      <div class="barlist" id="donutlegend"></div>
+    </div>
+    <p class="src">Fuente: registro propio del servidor — hoja "TAREAS A REALIZAR". Tiempo total computado: <span id="tothrs"></span>.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>Evolución por quincena</h2>
+    <p class="desc">Horas dedicadas a funciones del perfil frente a actividades fuera del perfil, distribuidas por quincena. Pase el cursor sobre los puntos para ver el detalle.</p>
+    <canvas id="area" width="1000" height="340" style="width:100%;height:auto"></canvas>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>Actividades fuera del perfil — tiempo y condición de salud</h2>
+    <p class="desc">Detalle de las actividades de naturaleza operativa o física. En rojo, aquellas que implican contacto con polvo, ácaros o materiales textiles, contraindicadas por la condición de salud acreditada (informe neurológico, endoscopía nasal y polisomnografía entregados en la primera semana).</p>
+    <div class="barlist" id="outbars"></div>
+    <div class="legend">
+      <span><i style="background:var(--rojo)"></i>Contacto con polvo / ácaros / textiles (riesgo médico acreditado)</span>
+      <span><i style="background:var(--oro)"></i>Fuera del perfil, sin contacto con materiales de riesgo</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>Lectura técnica de los datos</h2>
+    <div class="findbox"><ol id="findings"></ol></div>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>Registro completo de trazabilidad</h2>
+    <p class="desc">Inventario íntegro de las actividades registradas. Filtre por categoría, busque por palabra clave u ordene haciendo clic en los encabezados.</p>
+    <div class="controls" id="filters">
+      <button data-f="all" class="active">Todas</button>
+      <button data-f="dentro">En perfil</button>
+      <button data-f="fuera">Fuera del perfil</button>
+      <button data-f="revisar">Competencia por aclarar</button>
+      <button data-f="riesgo">Con riesgo médico</button>
+      <input class="search" id="search" placeholder="Buscar…">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-s="fecha">Fecha<span class="ar">▲▼</span></th>
+          <th data-s="desc">Descripción<span class="ar">▲▼</span></th>
+          <th data-s="tipo">Naturaleza<span class="ar">▲▼</span></th>
+          <th data-s="depto">Departamento<span class="ar">▲▼</span></th>
+          <th data-s="min">Duración<span class="ar">▲▼</span></th>
+          <th data-s="perfil">Perfil<span class="ar">▲▼</span></th>
+          <th data-s="riesgo">Salud<span class="ar">▲▼</span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="src">Nota: algunas actividades de gestión documental no tienen duración consignada en el registro original; se incluyen en la trazabilidad pero no computan en el total de tiempo. El cálculo de proporciones se basa únicamente en actividades con duración registrada.</p>
+  </section>
+
+  <footer>
+    Documento elaborado con base en el registro propio del servidor y en el Memorando N.° 02-2026-OCOM/INSM-"HD-HN".<br>
+    Carácter informativo y de gestión — Lima, junio de 2026.
+  </footer>
+</div>
+
+<script>
+const D = {"rows": [{"fecha": "2026-04-20", "estado": "Completado", "tipo": "LOGÍSTICA", "prioridad": "Muy urgente", "exp": "-", "desc": "RECORDATORIO LISTA DE LOGROS POR EL 44 ANIVERSARIO DEL INSM \"HD-HN\"", "depto": "TODOS", "min": 60, "dur_raw": "60 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 60}, {"fecha": "2026-04-30", "estado": "Completado", "tipo": "LOGÍSTICA", "prioridad": "Normal", "exp": "26-001756-001", "desc": "BUSCAR NRO. DE EXPEDIENTE DE LOS PANELES EXTERIORES", "depto": "SERVICIOS GENERALES", "min": 20, "dur_raw": "20 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 20}, {"fecha": "2026-04-30", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "AGILIZAR PLAN DE COMUNICACIÓN", "depto": "PLANEAMIENTO", "min": 45, "dur_raw": "45 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 45}, {"fecha": "2026-04-30", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Normal", "exp": "-", "desc": "LLEVAR LLAVES OFICINA DE COMUNICACIONES POR FUMIGACIÓN", "depto": "VIGILANCIA", "min": 1, "dur_raw": "1 MINUTO", "perfil": "fuera", "riesgo": false, "min_calc": 1}, {"fecha": "2026-05-04", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Normal", "exp": "-", "desc": "RECOGER LLAVES OFICINA DE COMUNICACIONES POR FUMIGACIÓN", "depto": "VIGILANCIA", "min": 1, "dur_raw": "1 MINUTO", "perfil": "fuera", "riesgo": false, "min_calc": 1}, {"fecha": "2026-05-04", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Normal", "exp": "-", "desc": "IR A OFICINA DE TRANSPORTE A COMUNICAR LA CANCELACIÓN DE TRASLADO A RPP", "depto": "OFICINA DE TRASNPORTE", "min": 3, "dur_raw": "3 MINUTOS", "perfil": "revisar", "riesgo": false, "min_calc": 3}, {"fecha": "2026-05-04", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "AGILIZAR PLAN DE COMUNICACIÓN", "depto": "ASESORÍA JURÍDICA", "min": null, "dur_raw": "—", "perfil": "dentro", "riesgo": false, "min_calc": 0}, {"fecha": "2026-05-08", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Normal", "exp": "00070-2026-OC", "desc": "CARTAPASOS. LISTA DE JEFES Y COORDINADORES", "depto": "LEGAJOS", "min": null, "dur_raw": "—", "perfil": "dentro", "riesgo": false, "min_calc": 0}, {"fecha": "2026-05-04", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "OC000020260000048", "desc": "AJUSTE TDR INFORMÁTICA / SEGÚN INFORMÁTICA", "depto": "ESTADÍSTICA E INFORMÁTICA", "min": null, "dur_raw": "—", "perfil": "dentro", "riesgo": false, "min_calc": 0}, {"fecha": "2026-05-08", "estado": "En proceso", "tipo": "ADMINISTRATIVA", "prioridad": "Urgente", "exp": "00075-2026-OC", "desc": "SOLICITUD DE INFORMACIÓN Y PRECISIONES ADMINISTRATIVAS", "depto": "PERSONAL (EQUIPO DE REMUNERACIONES Y PRESUPUESTO)", "min": null, "dur_raw": "—", "perfil": "dentro", "riesgo": false, "min_calc": 0}, {"fecha": "2026-05-04", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Normal", "exp": "-", "desc": "LOGROS INSTITUCIONALES QUE LLEGAN AL SGD RECIBIRLOS Y COLOCARLOS EN EL LINK DRIVE, LUEGO COMPARTIR EN GRUPO OCOM PARA CONOCIMIENTO DE TODOS", "depto": "", "min": null, "dur_raw": "—", "perfil": "dentro", "riesgo": false, "min_calc": 0}, {"fecha": "2026-05-04", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "LLEVAR CHALECOS A LA LAVANDERÍA", "depto": "LAVANDERÍA", "min": 5, "dur_raw": "5 MINUTOS", "perfil": "fuera", "riesgo": true, "min_calc": 5}, {"fecha": "2026-05-04", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "AVANCE DE BANDEJA DE ENTRADA (EQUIPO DE PRENSA Y COMUNICACIÓN SOCIAL)", "depto": "COMUNICACIONES", "min": 45, "dur_raw": "45 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 45}, {"fecha": "2026-05-05", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "COMUNICARLE A LA LICENCIADA PILAR SOBRE LOS DPTO. QUE NO HAN ENTREGADO  SUS LOGROS.", "depto": "DIRECCIÓN GENERAL", "min": 1, "dur_raw": "1 MINUTO", "perfil": "dentro", "riesgo": false, "min_calc": 1}, {"fecha": "2026-05-06", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "ENTREGAR DOCUMENTO DE PLANEAMIENTO A JEFA OCOM", "depto": "PLANEAMIENTO ESTRATEGICO", "min": 1, "dur_raw": "1 MINUTO", "perfil": "dentro", "riesgo": false, "min_calc": 1}, {"fecha": "2026-05-06", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Urgente", "exp": "-", "desc": "SOLICITUD DE NÚMEROS DE ATENCIONES A ROSIO POR DENEGACIÓN DE HRS LABORADAS", "depto": "COMUNICACIONES", "min": 1, "dur_raw": "1 MINUTO", "perfil": "dentro", "riesgo": false, "min_calc": 1}, {"fecha": "2026-05-06", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "MEDALLAS Y PINES", "depto": "DIRECCIÓN GENERAL", "min": 1, "dur_raw": "1 MINUTO", "perfil": "dentro", "riesgo": false, "min_calc": 1}, {"fecha": "2026-05-07", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "VER EL TEMA DE ROF E YVÁN CON SU RESPUESTA", "depto": "COMUNICACIONES", "min": null, "dur_raw": "—", "perfil": "dentro", "riesgo": false, "min_calc": 0}, {"fecha": "2026-05-08", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Normal", "exp": "-", "desc": "ORDEN DE HOJAS", "depto": "COMUNICACIONES", "min": 15, "dur_raw": "15 MINUTOS", "perfil": "fuera", "riesgo": false, "min_calc": 15}, {"fecha": "2026-05-08", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "CARPETA DE DOCUMENTOS PENDIENTES ENCONTRADA DONDE ESTABAN LAS HOJAS  DESORDENADAS", "depto": "COMUNICACIONES", "min": 2, "dur_raw": "2 MINUTOS", "perfil": "dentro", "riesgo": true, "min_calc": 2}, {"fecha": "2026-05-08", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Urgente", "exp": "-", "desc": "REVISAR AL LISTA DE JEFES Y VER CUÁNTOS SE REPITEN", "depto": "COMUNICACIONES", "min": 20, "dur_raw": "20 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 20}, {"fecha": "2026-05-11", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Normal", "exp": "-", "desc": "DOCUMENTO SGD A DIRESA PUNO (VISITA GUIADA 15/06/2026)", "depto": "COMUNICACIONES", "min": null, "dur_raw": "—", "perfil": "dentro", "riesgo": false, "min_calc": 0}, {"fecha": "2026-05-12", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "REVISIÓN DEL REPORTE TRIMESTRAL (ENE-MAR) 2026 PARA ENVÍO DEL REPORTE MENSUAL", "depto": "COMUNICACIONES", "min": 20, "dur_raw": "20 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 20}, {"fecha": "2026-05-13", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "INVENTARIO DE CARTAPACIOS (79)", "depto": "COMUNICACIONES", "min": 10, "dur_raw": "10 MINUTOS", "perfil": "fuera", "riesgo": true, "min_calc": 10}, {"fecha": "2026-05-15", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "AGILIZAR ORDENES DE SERVICIO EN ECONOMÍA", "depto": "ECONOMÍA", "min": 15, "dur_raw": "15 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 15}, {"fecha": "2026-05-15", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "REVISIÓN DE LISTA DE DIRECTORES Y JEFES DE DEPARTAMENTOS PARA ENTREGA DE CARTAPACIOS", "depto": "COMUNICACIONES", "min": 25, "dur_raw": "25 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 25}, {"fecha": "2026-05-22", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Urgente", "exp": "-", "desc": "CREACIÓN DE LISTA DE INVITADOS (128 PERSONAS) REGISTRO PARA 44 ANIVERSARIO", "depto": "COMUNICACIONES", "min": 60, "dur_raw": "60 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 60}, {"fecha": "2026-05-22", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Urgente", "exp": "-", "desc": "REVISIÓN, SUPERVISIÓN Y PRIORIZACIÓN DEL SGD", "depto": "COMUNICACIONES", "min": 30, "dur_raw": "30 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 30}, {"fecha": "2026-04-17", "estado": "En proceso", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "ORDEN DE DOCUMENTACIÓN FÍSICA DEL 2024 Y 2025 SIN UN ORDEN NI ENTREGA FORMAL", "depto": "COMUNICACIONES", "min": 90, "dur_raw": "MAS DE 60 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 90}, {"fecha": "2026-05-26", "estado": "Completado", "tipo": "LOGÍSTICA", "prioridad": "Muy urgente", "exp": "-", "desc": "COLOCACIÓN DE AFICHES DEL I CONGRESO CIENTIFICO INTERNACIONAL", "depto": "COMUNICACIONES", "min": 30, "dur_raw": "30 MINUTOS", "perfil": "fuera", "riesgo": false, "min_calc": 30}, {"fecha": "2026-05-27", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Urgente", "exp": "-", "desc": "ORDEN DEL ESTANTE CON MATERIALES DE ARCHIVO", "depto": "COMUNICACIONES", "min": 60, "dur_raw": "60 MINUTOS", "perfil": "fuera", "riesgo": true, "min_calc": 60}, {"fecha": "2026-05-27", "estado": "Completado", "tipo": "LOGÍSTICA", "prioridad": "Muy urgente", "exp": "-", "desc": "SUPERVISIÓN DE LIMPIEZA PROFUNDA", "depto": "COMUNICACIONES", "min": 180, "dur_raw": "3 HORAS", "perfil": "fuera", "riesgo": true, "min_calc": 180}, {"fecha": "2026-05-28", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Urgente", "exp": "-", "desc": "LECTURA DEL PLAN TÉCNICO DE COMUNICACIÓN Y TRAZABILIDAD CON EL REPORTE DE INDICADORES", "depto": "COMUNICACIONES", "min": 240, "dur_raw": "4 HORAS", "perfil": "dentro", "riesgo": false, "min_calc": 240}, {"fecha": "2026-05-29", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Normal", "exp": "-", "desc": "LECTURA DE DIRECTIVA ADMINISTRATIVA N° 001-INSM-HD-HN Y DIRECTIVA MINSA PLANES PARA ANÁLISIS,  TRAZABILIDAD Y RECOMENDACIONES PARA EL MANUAL DE IDENTIDAD VISUAL DEL INSM HD-HN", "depto": "COMUNICACIONES", "min": 300, "dur_raw": "5 HORAS", "perfil": "dentro", "riesgo": false, "min_calc": 300}, {"fecha": "2026-06-02", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Normal", "exp": "-", "desc": "PEGAR AFICHES EN CARTULINAS", "depto": "COMUNICACIONES", "min": 5, "dur_raw": "5 MINUTOS", "perfil": "fuera", "riesgo": false, "min_calc": 5}, {"fecha": "2026-06-03", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Urgente", "exp": "-", "desc": "COLOCACIÓN DE AFICHES", "depto": "COMUNICACIONES", "min": 25, "dur_raw": "25 MINUTOS", "perfil": "fuera", "riesgo": false, "min_calc": 25}, {"fecha": "2026-06-04", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Normal", "exp": "-", "desc": "CONTABILIZAR BOLSAS TOCUYOS Y LAPICEROS PARA ENTREGARLOS A DOCENCIA", "depto": "COMUNICACIONES", "min": 38, "dur_raw": "38 MINUTOS", "perfil": "fuera", "riesgo": true, "min_calc": 38}, {"fecha": "2026-06-10", "estado": "Completado", "tipo": "LOGÍSTICA", "prioridad": "Muy urgente", "exp": "-", "desc": "RECORDATORIO DE PARTICIPACIÓN DE SERVIDORES RECONOCIDOS EN LA CEREMONIA SOLEMNE DE CONDECORACIÓN Y RECONOCIMIENTO AL MÉRITO EN SALUD MENTAL", "depto": "COMUNICACIONES", "min": 45, "dur_raw": "45 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 45}, {"fecha": "2026-06-10", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "COLABORACIÓN DE GRAPADO DE BOLSAS TOCUYO PARA EL 44° ANIVERSARIO", "depto": "COMUNICACIONES", "min": 120, "dur_raw": "2 HORAS", "perfil": "fuera", "riesgo": true, "min_calc": 120}, {"fecha": "2026-06-10", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Muy urgente", "exp": "-", "desc": "ORDENAMIENTO DE DIPLOMAS DE MÉRITO Y HONOR Y COLOCACIÓN DE MEDALLAS EN AUDITORIO", "depto": "COMUNICACIONES", "min": 5, "dur_raw": "5 MINUTOS", "perfil": "dentro", "riesgo": false, "min_calc": 5}, {"fecha": "2026-06-10", "estado": "Completado", "tipo": "OPERATIVA", "prioridad": "Urgente", "exp": "-", "desc": "ORDEN DE LA OFICINA EN GENERAL Y TRASLADO DE OBJETOS, UTENSILIOS Y MATERIALES PROTOCOLARES NO USADOS AL ÁREA DE ALMACÉN", "depto": "COMUNICACIONES", "min": 180, "dur_raw": "3 HORAS", "perfil": "fuera", "riesgo": true, "min_calc": 180}, {"fecha": "2026-06-10", "estado": "Completado", "tipo": "ADMINISTRATIVA", "prioridad": "Urgente", "exp": "-", "desc": "ACTUALIZACIÓN DE LISTA DE INVITADOS", "depto": "COMUNICACIONES", "min": 600, "dur_raw": "DURANTE LOS 10 DÍAS DEL MES DE JUNIO", "perfil": "dentro", "riesgo": false, "min_calc": 600}], "stats": {"n": 42, "n_dentro": 28, "n_fuera": 13, "n_revisar": 1, "n_riesgo": 8, "tot_min": 2299, "dentro_min": 1626, "fuera_min": 670, "revisar_min": 3, "riesgo_min": 595, "pct_dentro": 71, "pct_fuera": 29, "pct_revisar": 0, "pct_riesgo": 26}, "serie": [{"label": "Abr 16-30", "dentro": 3.6, "fuera": 0.0}, {"label": "May 1-15", "dentro": 2.2, "fuera": 0.6}, {"label": "May 16-31", "dentro": 10.5, "fuera": 4.5}, {"label": "Jun 1-13", "dentro": 10.8, "fuera": 6.1}]};
+const tip=document.getElementById('tip');
+const fmtH=m=>{const h=Math.floor(m/60),mn=m%60;return h>0?(mn>0?`${h}h ${mn}m`:`${h}h`):`${mn}m`;};
+const cap=s=>s.charAt(0)+s.slice(1).toLowerCase();
+const C={azul:'#15315c',azul3:'#2c5a96',azulcl:'#4a7cb8',oro:'#d4a02a',orocl:'#e6c25e',
+  rojo:'#9e2a2b',verde:'#2f6b4f',gris:'#5e6b7a'};
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;
+  let x=e.clientX+14,y=e.clientY+14;if(x+250>innerWidth)x=e.clientX-250;
+  tip.style.left=x+'px';tip.style.top=y+'px';}
+const hideTip=()=>tip.style.opacity=0;
+const ease=p=>1-Math.pow(1-p,3);
+
+function animNum(el,target,suffix=''){
+  if(String(target).includes('h')){el.textContent=target;return;}
+  const end=parseFloat(target);let t0=null;
+  (function step(t){if(!t0)t0=t;const p=Math.min((t-t0)/950,1);
+    el.textContent=Math.round(end*ease(p))+suffix;if(p<1)requestAnimationFrame(step);})(performance.now());
+}
+
+const s=D.stats;
+const kpis=[
+  {a:C.azul, v:s.n, suf:'', l:'Actividades registradas', sub:'Abril – junio 2026'},
+  {a:C.azul3, v:fmtH(s.tot_min), suf:'', l:'Tiempo total computado', sub:'Con duración registrada'},
+  {a:C.oro, v:s.pct_fuera, suf:'%', l:'Tiempo fuera del perfil', sub:s.n_fuera+' actividades'},
+  {a:C.rojo, v:s.pct_riesgo, suf:'%', l:'Tiempo con riesgo médico', sub:s.n_riesgo+' actividades'},
+];
+document.getElementById('kpis').innerHTML=kpis.map((k,i)=>
+ `<div class="kpi"><div class="accent" style="background:${k.a}"></div>
+   <div class="v" id="kv${i}" style="color:${k.a}">0</div>
+   <div class="l">${k.l}</div><div class="s">${k.sub}</div></div>`).join('');
+kpis.forEach((k,i)=>animNum(document.getElementById('kv'+i),k.v,k.suf));
+document.getElementById('tothrs').textContent=fmtH(s.tot_min);
+
+// Donut con anillo doble y centro tipográfico
+(function(){
+  const c=document.getElementById('donut'),x=c.getContext('2d'),DPR=2;
+  c.width=230*DPR;c.height=230*DPR;c.style.width='230px';c.style.height='230px';x.scale(DPR,DPR);
+  const cx=115,cy=115,r=92,ir=58;
+  const segs=[
+    {v:s.dentro_min,col:C.azul3,lab:'Dentro del perfil TA02'},
+    {v:s.fuera_min,col:C.oro,lab:'Fuera del perfil'},
+  ].filter(g=>g.v>0);
+  const tot=segs.reduce((a,b)=>a+b.v,0);
+  function draw(p){
+    x.clearRect(0,0,230,230);
+    let a=-Math.PI/2;
+    segs.forEach(g=>{const ang=g.v/tot*2*Math.PI*p;
+      x.beginPath();x.arc(cx,cy,r,a,a+ang);x.arc(cx,cy,ir,a+ang,a,true);x.closePath();
+      x.fillStyle=g.col;x.fill();
+      // separador
+      x.strokeStyle='#fff';x.lineWidth=2.5;
+      x.beginPath();x.moveTo(cx+Math.cos(a)*ir,cy+Math.sin(a)*ir);x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);x.stroke();
+      a+=ang;});
+    x.fillStyle=C.azul;x.font='700 34px Georgia';x.textAlign='center';
+    x.fillText(Math.round(s.pct_dentro*p)+'%',cx,cy-3);
+    x.fillStyle=C.gris;x.font='12px -apple-system,Arial';x.fillText('en perfil',cx,cy+17);
+  }
+  let t0=null;(function anim(t){if(!t0)t0=t;const p=Math.min((t-t0)/1050,1);
+    draw(ease(p));if(p<1)requestAnimationFrame(anim);})(performance.now());
+  document.getElementById('donutlegend').innerHTML=segs.map(g=>{const pct=Math.round(g.v/tot*100);
+    return `<div class="barrow" style="grid-template-columns:15px 1fr auto">
+      <span style="width:13px;height:13px;border-radius:3px;background:${g.col}"></span>
+      <span class="lab" style="text-align:left;font-size:13px">${g.lab}</span>
+      <span class="lab" style="font-weight:700;color:${g.col};font-size:13px">${pct}% · ${fmtH(g.v)}</span></div>`;}).join('');
+})();
+
+// Área apilada suave por quincena
+(function(){
+  const c=document.getElementById('area'),x=c.getContext('2d'),DPR=2;
+  const W=1000,H=340;c.width=W*DPR;c.height=H*DPR;x.scale(DPR,DPR);
+  const pl=50,pr=24,pt=30,pb=48;
+  const data=D.serie, maxV=Math.max(...data.map(d=>d.dentro+d.fuera))*1.18;
+  const xP=i=>pl+(W-pl-pr)*(i/(data.length-1));
+  const yP=v=>H-pb-(H-pt-pb)*(v/maxV);
+  const dots=[];
+  function frame(p){
+    x.clearRect(0,0,W,H);
+    // grid
+    x.strokeStyle='#edf1f6';x.lineWidth=1;x.fillStyle=C.gris;x.font='11px -apple-system,Arial';x.textAlign='right';
+    for(let i=0;i<=4;i++){const v=maxV*i/4,y=yP(v);x.beginPath();x.moveTo(pl,y);x.lineTo(W-pr,y);x.stroke();
+      x.fillText(v.toFixed(0)+'h',pl-9,y+4);}
+    x.textAlign='center';x.fillStyle=C.gris;x.font='12px -apple-system,Arial';
+    data.forEach((d,i)=>x.fillText(d.label,xP(i),H-pb+24));
+    // banda inferior: dentro (relleno azul translúcido)
+    function band(key,base,fill,line){
+      x.beginPath();
+      data.forEach((d,i)=>{const px=xP(i),py=yP((base?base(d):0)+d[key]*p);i?x.lineTo(px,py):x.moveTo(px,py);});
+      for(let i=data.length-1;i>=0;i--){const px=xP(i),py=yP(base?base(data[i]):0);x.lineTo(px,py);}
+      x.closePath();x.fillStyle=fill;x.fill();
+      x.beginPath();
+      data.forEach((d,i)=>{const px=xP(i),py=yP((base?base(d):0)+d[key]*p);i?x.lineTo(px,py):x.moveTo(px,py);});
+      x.strokeStyle=line;x.lineWidth=2.5;x.stroke();
+    }
+    band('dentro',null,'rgba(44,90,150,.16)',C.azul3);
+    band('fuera',d=>d.dentro,'rgba(212,160,42,.18)',C.oro);
+    dots.length=0;
+    [['dentro',0,C.azul3],['fuera','dentro',C.oro]].forEach(([k,base,col])=>{
+      data.forEach((d,i)=>{const baseV=base?d[base]:0;const px=xP(i),py=yP((baseV+d[k])*p);
+        x.beginPath();x.arc(px,py,4.5,0,2*Math.PI);x.fillStyle='#fff';x.fill();
+        x.lineWidth=2.5;x.strokeStyle=col;x.stroke();
+        if(p>=1)dots.push({px,py,k,col,d});});
+    });
+    // leyenda
+    x.textAlign='left';x.font='12px -apple-system,Arial';
+    x.fillStyle=C.azul3;x.fillRect(pl,10,13,13);x.fillStyle=C.gris;x.fillText('Horas en perfil',pl+19,21);
+    x.fillStyle=C.oro;x.fillRect(pl+150,10,13,13);x.fillStyle=C.gris;x.fillText('Horas fuera del perfil',pl+169,21);
+  }
+  let t0=null;(function anim(t){if(!t0)t0=t;const p=Math.min((t-t0)/1100,1);
+    frame(ease(p));if(p<1)requestAnimationFrame(anim);})(performance.now());
+  const rect=()=>c.getBoundingClientRect();
+  c.addEventListener('mousemove',e=>{const rb=rect();const sx=(e.clientX-rb.left)*(W/rb.width),sy=(e.clientY-rb.top)*(H/rb.height);
+    let hit=null;dots.forEach(o=>{if(Math.hypot(o.px-sx,o.py-sy)<11)hit=o;});
+    if(hit)showTip(e,`<b>${hit.d.label}</b><br>${hit.k==='dentro'?'En perfil':'Fuera del perfil'}: ${hit.d[hit.k]} h`);else hideTip();});
+  c.addEventListener('mouseleave',hideTip);
+})();
+
+// Barras fuera de perfil
+(function(){
+  const out=D.rows.filter(r=>r.perfil==='fuera'&&r.min_calc>0).sort((a,b)=>b.min_calc-a.min_calc);
+  const max=Math.max(...out.map(r=>r.min_calc));
+  document.getElementById('outbars').innerHTML=out.map((r,i)=>{
+    const col=r.riesgo?C.rojo:C.oro;const w=Math.max(9,r.min_calc/max*100);
+    const lab=cap(r.desc);const dd=r.fecha.slice(5).replace('-','/');
+    return `<div class="barrow" data-i="${i}"><span class="lab">${dd} · ${lab.length>44?lab.slice(0,44)+'…':lab}</span>
+      <div class="track"><div class="fill" style="background:${col}" data-w="${w}">${fmtH(r.min_calc)}</div></div></div>`;}).join('');
+  setTimeout(()=>document.querySelectorAll('#outbars .fill').forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+'%',i*70)),250);
+  document.querySelectorAll('#outbars .barrow').forEach((row,i)=>{const r=out[i];
+    row.addEventListener('mousemove',e=>showTip(e,`<b>${cap(r.desc)}</b><br>${cap(r.tipo)} · ${r.depto}<br>Duración: ${fmtH(r.min_calc)}${r.riesgo?'<br>Contacto con materiales de riesgo':''}`));
+    row.addEventListener('mouseleave',hideTip);});
+})();
+
+// Hallazgos (neutros, sin nombrar áreas)
+(function(){
+  const f=[
+    `Del tiempo total registrado (<b>${fmtH(s.tot_min)}</b>), aproximadamente <b>${s.pct_dentro}%</b> correspondió a funciones propias del perfil TA02 y <b>${s.pct_fuera}%</b> a actividades de naturaleza operativa o física no contempladas en los literales a–l del Memorando N.° 02-2026-OCOM.`,
+    `Un <b>${s.pct_riesgo}%</b> del tiempo total (${s.n_riesgo} actividades) involucró contacto con polvo, ácaros o materiales textiles, condiciones señaladas como contraindicadas en los certificados médicos entregados durante la primera semana de labores.`,
+    `Se identificó <b>una actividad</b> cuya competencia amerita aclaración; se incluye como punto a precisar, sin atribución de responsabilidad.`,
+    `La proporción de actividades fuera del perfil se concentra en la segunda quincena de mayo y la primera de junio, coincidiendo con la preparación del 44.° aniversario institucional.`,
+    `La mayor parte del tiempo registrado del servidor se dedicó a funciones de su perfil —gestión documental, seguimiento de trámites, elaboración de listados y reportes—, lo que evidencia disposición y cumplimiento del cargo.`,
+    `Se sugiere que las instancias competentes evalúen esta distribución a fin de adecuar la asignación de actividades físicas a la condición de salud acreditada del servidor.`,
+  ];
+  document.getElementById('findings').innerHTML=f.map(t=>`<li>${t}</li>`).join('');
+})();
+
+// Tabla
+const tb=document.getElementById('tbody');
+let curFilter='all',curSearch='',sortKey='fecha',sortDir=1;
+function pass(r){if(curFilter==='dentro')return r.perfil==='dentro';
+  if(curFilter==='fuera')return r.perfil==='fuera';if(curFilter==='revisar')return r.perfil==='revisar';
+  if(curFilter==='riesgo')return r.riesgo;return true;}
+function render(){
+  let rows=D.rows.filter(pass);
+  if(curSearch){const q=curSearch.toLowerCase();rows=rows.filter(r=>(r.desc+r.depto+r.tipo).toLowerCase().includes(q));}
+  rows.sort((a,b)=>{let va=a[sortKey],vb=b[sortKey];if(sortKey==='min'){va=a.min_calc;vb=b.min_calc;}
+    if(typeof va==='string')return va.localeCompare(vb)*sortDir;return (va-vb)*sortDir;});
+  document.getElementById('count').textContent=rows.length+' de '+D.rows.length;
+  tb.innerHTML=rows.map(r=>{const dd=r.fecha.slice(5).replace('-','/');
+    let pf=r.perfil==='dentro'?'<span class="chip c-in">En perfil</span>':
+      r.perfil==='fuera'?'<span class="chip c-out">Fuera</span>':'<span class="chip c-rev">Por aclarar</span>';
+    const rk=r.riesgo?'<span class="chip c-risk">Riesgo</span>':'<span class="c-none">—</span>';
+    return `<tr><td>${dd}</td><td>${cap(r.desc)}</td><td>${cap(r.tipo)}</td>
+      <td style="color:#5e6b7a">${r.depto}</td><td>${cap(r.dur_raw)}</td><td>${pf}</td><td>${rk}</td></tr>`;}).join('');
+}
+render();
+document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');curFilter=b.dataset.f;render();});
+document.getElementById('search').addEventListener('input',e=>{curSearch=e.target.value;render();});
+document.querySelectorAll('thead th').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.s;if(k===sortKey)sortDir*=-1;else{sortKey=k;sortDir=1;}render();});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.06});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
